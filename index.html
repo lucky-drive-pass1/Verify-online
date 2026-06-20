@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html class="govuk-template govuk-template--rebranded" lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Welcome to GOV.UK</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1d70b8">
+  <meta name="description" content="GOV.UK - The best place to find government services and information.">
+
+  <style>
+    /* === GOV.UK Design System Core Styles (self-contained) === */
+
+    /* --- Reset & Base --- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      font-family: "GDS Transport", arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      font-weight: 400;
+      font-size: 16px;
+      font-size: 1rem;
+      line-height: 1.25;
+      color: #0b0c0c;
+      background-color: #f3f2f1;
+    }
+    @media (min-width: 40.0625em) {
+      html { font-size: 1.1875rem; line-height: 1.31579; }
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #fff;
+    }
+    a { color: #1d70b8; text-decoration: underline; }
+    a:hover { color: #003078; }
+    a:focus {
+      background-color: #fd0;
+      color: #0b0c0c;
+      outline: 3px solid transparent;
+      box-shadow: 0 -2px #fd0, 0 4px #0b0c0c;
+      text-decoration: none;
+    }
+    img { max-width: 100%; }
+    h1, h2, h3, h4 { margin: 0; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    p { margin: 0; }
+
+    .govuk-visually-hidden {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      clip: rect(0 0 0 0) !important;
+      border: 0 !important;
+    }
+
+    .govuk-width-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+    @media (min-width: 40.0625em) {
+      .govuk-width-container { padding: 0 30px; }
+    }
+    @media (min-width: 1020px) {
+      .govuk-width-container { padding: 0 40px; }
+    }
+
+    .govuk-grid-row {
+      display: flex;
+      flex-wrap: wrap;
+      margin: 0 -15px;
+    }
+    .govuk-grid-column-full { flex: 0 0 100%; padding: 0 15px; }
+    .govuk-grid-column-two-thirds { flex: 0 0 66.6667%; padding: 0 15px; }
+    .govuk-grid-column-one-third { flex: 0 0 33.3333%; padding: 0 15px; }
+
+    @media (min-width: 48.0625em) {
+      .govuk-grid-column-two-thirds-from-desktop { flex: 0 0 66.6667%; padding: 0 15px; }
+      .govuk-grid-column-one-third-from-desktop { flex: 0 0 33.3333%; padding: 0 15px; }
+    }
+
+    /* --- Typography --- */
+    .govuk-heading-m {
+      font-size: 1.25rem;
+      line-height: 1.25;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    @media (min-width: 40.0625em) {
+      .govuk-heading-m { font-size: 1.5rem; line-height: 1.25; }
+    }
+
+    .govuk-heading-l {
+      font-size: 1.5rem;
+      line-height: 1.04167;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    @media (min-width: 40.0625em) {
+      .govuk-heading-l { font-size: 2.25rem; line-height: 1.11111; }
+    }
+
+    .govuk-heading-s {
+      font-size: 1rem;
+      line-height: 1.25;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+    @media (min-width: 40.0625em) {
+      .govuk-heading-s { font-size: 1.1875rem; line-height: 1.31579; }
+    }
+
+    .govuk-body {
+      font-size: 1rem;
+      line-height: 1.25;
+      color: #0b0c0c;
+      margin-bottom: 20px;
+    }
+    @media (min-width: 40.0625em) {
+      .govuk-body { font-size: 1.1875rem; line-height: 1.31579; }
+    }
+
+    .govuk-!-margin-bottom-2 { margin-bottom: 10px !important; }
+    .govuk-!-margin-bottom-3 { margin-bottom: 15px !important; }
+    .govuk-!-margin-bottom-6 { margin-bottom: 30px !important; }
+    .govuk-!-margin-bottom-0 { margin-bottom: 0 !important; }
+    .govuk-!-display-none-print { display: block; }
+    .govuk-!-padding-top-0 { padding-top: 0 !important; }
+
+    /* --- Skip Link --- */
+    .gem-c-skip-link {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0 0 0 0) !important;
+    }
+    .gem-c-skip-link:focus {
+      position: static !important;
+      width: auto !important;
+      height: auto !important;
+      margin: 0 !important;
+      overflow: visible !important;
+      clip: auto !important;
+      padding: 10px 15px;
+      display: inline-block;
+      background: #fd0;
+      color: #0b0c0c;
+      font-size: 1rem;
+    }
+
+    /* --- Cookie Banner --- */
+    .gem-c-cookie-banner {
+      background: #f3f2f1;
+      padding: 20px 0;
+      border-bottom: 1px solid #b1b4b6;
+    }
+    .gem-c-cookie-banner .govuk-cookie-banner__heading {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+    .gem-c-cookie-banner .govuk-body { font-size: 1rem; margin-bottom: 10px; }
+    .govuk-button-group { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 15px; }
+
+    /* --- Buttons --- */
+    .gem-c-button, .govuk-button {
+      font-family: "GDS Transport", arial, sans-serif;
+      font-size: 1rem;
+      line-height: 1.1875;
+      font-weight: 400;
+      padding: 8px 10px;
+      border: 2px solid transparent;
+      background-color: #00703c;
+      color: #fff;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .gem-c-button:hover, .govuk-button:hover { background-color: #005a30; }
+    .gem-c-button:focus, .govuk-button:focus {
+      background-color: #fd0;
+      color: #0b0c0c;
+      outline: 3px solid transparent;
+      box-shadow: 0 -2px #fd0, 0 4px #0b0c0c;
+    }
+
+    .gem-c-button--secondary-quiet {
+      background-color: transparent;
+      color: #1d70b8;
+      border: 2px solid #1d70b8;
+    }
+    .gem-c-button--secondary-quiet:hover {
+      background-color: #f3f2f1;
+      color: #1d70b8;
+    }
+
+    /* --- Header (Super Navigation) --- */
+    .gem-c-layout-super-navigation-header {
+      background-color: #0b0c0c;
+      color: #fff;
+      position: relative;
+    }
+    .gem-c-layout-super-navigation-header__container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 10px 15px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    @media (min-width: 48.0625em) {
+      .gem-c-layout-super-navigation-header__container { padding: 0 30px; }
+    }
+    .gem-c-layout-super-navigation-header__header-logo svg {
+      display: block;
+      fill: #fff;
+    }
+    .gem-c-layout-super-navigation-header__navigation-item {
+      margin-left: auto;
+    }
+    .gem-c-layout-super-navigation-header__navigation-item-link {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 10px;
+      display: inline-block;
+    }
+    .gem-c-layout-super-navigation-header__navigation-item-link:hover {
+      text-decoration: underline;
+    }
+    .gem-c-layout-super-navigation-header__search-item {
+      margin-left: 15px;
+    }
+    .gem-c-layout-super-navigation-header__search-item-link svg {
+      fill: #fff;
+      display: block;
+    }
+
+    /* --- Navigation Dropdown --- */
+    #super-navigation-menu {
+      background: #fff;
+      color: #0b0c0c;
+      padding: 30px;
+      border-bottom: 3px solid #1d70b8;
+      display: none;
+    }
+    #super-navigation-menu[hidden] { display: none; }
+    #super-navigation-menu:not([hidden]) { display: block; }
+
+    #super-navigation-menu .govuk-link {
+      color: #1d70b8;
+      text-decoration: underline;
+      font-size: 1rem;
+      display: block;
+      padding: 5px 0;
+    }
+    #super-navigation-menu .govuk-link:hover { color: #003078; }
+
+    .gem-c-layout-super-navigation-header__column-header {
+      border-bottom: 1px solid #b1b4b6;
+      padding-bottom: 10px;
+      margin-bottom: 15px;
+    }
+
+    .gem-c-layout-super-navigation-header__navigation-second-item-description {
+      font-size: 0.875rem;
+      color: #505a5f;
+      margin-bottom: 10px;
+    }
+
+    /* --- Search Menu --- */
+    #super-search-menu {
+      background: #1d70b8;
+      padding: 30px;
+      display: none;
+    }
+    #super-search-menu[hidden] { display: none; }
+    #super-search-menu:not([hidden]) { display: block; }
+
+    #super-search-menu .govuk-label {
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    /* --- Search Component --- */
+    .gem-c-search {
+      display: flex;
+      max-width: 600px;
+    }
+    .gem-c-search__item-wrapper {
+      display: flex;
+      width: 100%;
+    }
+    .gem-c-search__input {
+      flex: 1;
+      padding: 10px;
+      font-size: 1.1875rem;
+      border: 2px solid #0b0c0c;
+      border-right: none;
+      background: #fff;
+      height: 50px;
+    }
+    .gem-c-search__input:focus {
+      outline: 3px solid #fd0;
+      outline-offset: 0;
+      box-shadow: inset 0 0 0 2px;
+    }
+    .gem-c-search__submit {
+      background: #0b0c0c;
+      color: #fff;
+      border: 2px solid #0b0c0c;
+      padding: 10px 20px;
+      cursor: pointer;
+      height: 50px;
+      display: flex;
+      align-items: center;
+    }
+    .gem-c-search__submit:hover { background: #1d70b8; border-color: #1d70b8; }
+    .gem-c-search__submit:focus {
+      background: #fd0;
+      color: #0b0c0c;
+      border-color: #fd0;
+      box-shadow: 0 4px #0b0c0c;
+    }
+
+    /* Hero search variant */
+    .gem-c-search--on-govuk-blue .gem-c-search__input {
+      border-color: #fff;
+      border-right: none;
+    }
+    .gem-c-search--on-govuk-blue .gem-c-search__submit {
+      background: #0b0c0c;
+      border-color: #0b0c0c;
+    }
+    .gem-c-search--on-govuk-blue .gem-c-search__submit:hover {
+      background: #1d70b8;
+      border-color: #1d70b8;
+    }
+
+    /* --- Homepage Hero Header --- */
+    .homepage-header {
+      background: #1d70b8;
+      color: #fff;
+      padding: 40px 0;
+    }
+    .homepage-header__title {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 30px;
+    }
+    @media (min-width: 48.0625em) {
+      .homepage-header__title { font-size: 3rem; }
+    }
+
+    /* --- Homepage Sections --- */
+    .homepage-section {
+      padding: 40px 0;
+    }
+    .homepage-section--services-and-info,
+    .homepage-section__government-activity {
+      padding-top: 20px;
+    }
+
+    .homepage-most-viewed-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 48.0625em) {
+      .homepage-most-viewed-list {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .gem-c-action-link {
+      padding: 10px 0;
+    }
+    .gem-c-action-link__link {
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+    @media (min-width: 48.0625em) {
+      .gem-c-action-link__link { font-size: 1.25rem; }
+    }
+
+    /* --- Cards --- */
+    .gem-c-cards__list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 48.0625em) {
+      .gem-c-cards__list--one-column {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .gem-c-cards__list-item-wrapper {
+      border-top: 3px solid #1d70b8;
+      padding-top: 15px;
+    }
+    .gem-c-cards__sub-heading a {
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+    .gem-c-cards__description {
+      font-size: 0.875rem;
+      color: #505a5f;
+      margin-top: 5px;
+    }
+    @media (min-width: 48.0625em) {
+      .gem-c-cards__description { font-size: 1rem; }
+    }
+
+    /* --- Image Cards --- */
+    .gem-c-image-card {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      padding: 20px 0;
+      border-top: 1px solid #b1b4b6;
+    }
+    .gem-c-image-card:first-child { border-top: 3px solid #1d70b8; }
+    .gem-c-image-card__text-wrapper { flex: 1; }
+    .gem-c-image-card__title a { font-weight: 700; font-size: 1.125rem; }
+    .gem-c-image-card__description {
+      font-size: 0.875rem;
+      color: #505a5f;
+      margin-top: 5px;
+    }
+    .gem-c-image-card__image-wrapper { flex-shrink: 0; }
+    .gem-c-image-card__image {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: #f3f2f1;
+      display: block;
+    }
+
+    /* --- Homepage Most Active List --- */
+    .homepage-most-active-list__item {
+      padding: 8px 0;
+      border-top: 1px solid #b1b4b6;
+    }
+    .homepage-most-active-list__item:first-child { border-top: 3px solid #1d70b8; }
+    .homepage-most-active-list__item a { font-weight: 400; font-size: 1rem; }
+
+    /* --- Border top blue --- */
+    .border-top-blue-from-desktop {
+      border-top: 1px solid #b1b4b6;
+      padding-top: 20px;
+      margin-top: 20px;
+    }
+
+    /* --- Feedback --- */
+    .gem-c-feedback {
+      background: #f3f2f1;
+      padding: 30px 0;
+      margin-top: 40px;
+    }
+    .gem-c-feedback__prompt-question-answer {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .gem-c-feedback__option-list {
+      display: flex;
+      gap: 10px;
+    }
+    .gem-c-feedback__prompt-link {
+      background: #fff;
+      border: 2px solid #0b0c0c;
+      padding: 8px 15px;
+      cursor: pointer;
+      font-size: 1rem;
+      text-decoration: none;
+      color: #0b0c0c;
+    }
+    .gem-c-feedback__prompt-link:hover { background: #f3f2f1; }
+    .gem-c-feedback__prompt-link:focus {
+      background: #fd0;
+      box-shadow: 0 4px #0b0c0c;
+    }
+
+    .gem-c-feedback__form {
+      background: #fff;
+      padding: 30px;
+      margin-top: 20px;
+    }
+    .gem-c-feedback__form-heading {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+    .gem-c-feedback__form-paragraph {
+      margin-bottom: 20px;
+      font-size: 1rem;
+    }
+
+    .gem-c-textarea textarea {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid #0b0c0c;
+      font-family: "GDS Transport", arial, sans-serif;
+      font-size: 1rem;
+    }
+    .gem-c-textarea textarea:focus {
+      outline: 3px solid #fd0;
+      outline-offset: 0;
+      box-shadow: inset 0 0 0 2px;
+    }
+
+    /* --- Footer --- */
+    .gem-c-layout-footer {
+      background: #f3f2f1;
+      padding: 40px 0;
+      border-top: 1px solid #b1b4b6;
+    }
+    .gem-c-layout-footer .govuk-footer__crown {
+      fill: #0b0c0c;
+      margin-bottom: 20px;
+    }
+    .gem-c-layout-footer .govuk-footer__heading {
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .gem-c-layout-footer .govuk-footer__list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 30px;
+    }
+    @media (min-width: 48.0625em) {
+      .gem-c-layout-footer .govuk-footer__list--columns-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .gem-c-layout-footer .govuk-footer__link {
+      color: #1d70b8;
+      text-decoration: underline;
+      font-size: 0.875rem;
+    }
+    .gem-c-layout-footer .govuk-footer__link:hover { color: #003078; }
+
+    .govuk-footer__section-break {
+      border: 0;
+      border-top: 1px solid #b1b4b6;
+      margin: 30px 0;
+    }
+    .govuk-footer__meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .govuk-footer__inline-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    .govuk-footer__inline-list-item a {
+      font-size: 0.875rem;
+      color: #1d70b8;
+    }
+    .govuk-footer__licence-description {
+      font-size: 0.875rem;
+      color: #505a5f;
+    }
+    .govuk-footer__licence-logo {
+      fill: #0b0c0c;
+      margin-right: 10px;
+    }
+    .govuk-footer__copyright-logo {
+      display: inline-block;
+      font-size: 0.875rem;
+      color: #0b0c0c;
+      text-decoration: none;
+    }
+
+    /* --- Responsive helpers --- */
+    .govuk-!-display-none-print { display: block; }
+    @media print {
+      .govuk-!-display-none-print { display: none !important; }
+    }
+
+    /* --- HM Government Crown (SVG fallback background for featured images) --- */
+    .gem-c-image-card__image[alt=""] {
+      background: linear-gradient(135deg, #1d70b8 0%, #003078 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Simple inline icon fallback for featured images */
+    .featured-icon-placeholder {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1d70b8, #003078);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 2.5rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body class="gem-c-layout-for-public govuk-template__body">
+
+  <!-- Cookie Banner -->
+  <div class="gem-c-cookie-banner" aria-label="Cookies on GOV.UK" role="region">
+    <div class="govuk-width-container">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          <h2 class="govuk-cookie-banner__heading">Cookies on GOV.UK</h2>
+          <p class="govuk-body">We use some essential cookies to make this website work.</p>
+          <p class="govuk-body">We'd like to set additional cookies to understand how you use GOV.UK, remember your settings and improve government services.</p>
+          <p class="govuk-body">We also use cookies set by other sites to help us deliver content from their services.</p>
+          <div class="govuk-button-group">
+            <button class="gem-c-button govuk-button" type="button">Accept additional cookies</button>
+            <button class="gem-c-button govuk-button" type="button">Reject additional cookies</button>
+            <a class="govuk-link" href="#">View cookies</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skip Link -->
+  <a class="gem-c-skip-link" href="#content">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="gem-c-layout-super-navigation-header">
+    <div class="gem-c-layout-super-navigation-header__container">
+      <div class="gem-c-layout-super-navigation-header__header-logo">
+        <a class="govuk-header__link govuk-header__link--homepage" id="logo" aria-label="Go to the GOV.UK homepage" href="#">
+          <svg xmlns="http://www.w3.org/2000/svg" focusable="false" role="img" viewBox="0 0 324 60" height="30" width="162" fill="currentcolor" class="govuk-header__logotype" aria-label="GOV.UK">
+            <title>GOV.UK</title>
+            <g>
+              <circle cx="20" cy="17.6" r="3.7"></circle>
+              <circle cx="10.2" cy="23.5" r="3.7"></circle>
+              <circle cx="3.7" cy="33.2" r="3.7"></circle>
+              <circle cx="31.7" cy="30.6" r="3.7"></circle>
+              <circle cx="43.3" cy="17.6" r="3.7"></circle>
+              <circle cx="53.2" cy="23.5" r="3.7"></circle>
+              <circle cx="59.7" cy="33.2" r="3.7"></circle>
+              <circle cx="31.7" cy="30.6" r="3.7"></circle>
+              <path d="M33.1,9.8c.2-.1.3-.3.5-.5l4.6,2.4v-6.8l-4.6,1.5c-.1-.2-.3-.3-.5-.5l1.9-5.9h-6.7l1.9,5.9c-.2.1-.3.3-.5.5l-4.6-1.5v6.8l4.6-2.4c.1.2.3.3.5.5l-2.6,8c-.9,2.8,1.2,5.7,4.1,5.7h0c3,0,5.1-2.9,4.1-5.7l-2.6-8ZM37,37.9s-3.4,3.8-4.1,6.1c2.2,0,4.2-.5,6.4-2.8l-.7,8.5c-2-2.8-4.4-4.1-5.7-3.8.1,3.1.5,6.7,5.8,7.2,3.7.3,6.7-1.5,7-3.8.4-2.6-2-4.3-3.7-1.6-1.4-4.5,2.4-6.1,4.9-3.2-1.9-4.5-1.8-7.7,2.4-10.9,3,4,2.6,7.3-1.2,11.1,2.4-1.3,6.2,0,4,4.6-1.2-2.8-3.7-2.2-4.2.2-.3,1.7.7,3.7,3,4.2,1.9.3,4.7-.9,7-5.9-1.3,0-2.4.7-3.9,1.7l2.4-8c.6,2.3,1.4,3.7,2.2,4.5.6-1.6.5-2.8,0-5.3l5,1.8c-2.6,3.6-5.2,8.7-7.3,17.5-7.4-1.1-15.7-1.7-24.5-1.7h0c-8.8,0-17.1.6-24.5,1.7-2.1-8.9-4.7-13.9-7.3-17.5l5-1.8c-.5,2.5-.6,3.7,0,5.3.8-.8,1.6-2.3,2.2-4.5l2.4,8c-1.5-1-2.6-1.7-3.9-1.7,2.3,5,5.2,6.2,7,5.9,2.3-.4,3.3-2.4,3-4.2-.5-2.4-3-3.1-4.2-.2-2.2-4.6,1.6-6,4-4.6-3.7-3.7-4.2-7.1-1.2-11.1,4.2,3.2,4.3,6.4,2.4,10.9,2.5-2.8,6.3-1.3,4.9,3.2-1.8-2.7-4.1-1-3.7,1.6.3,2.3,3.3,4.1,7,3.8,5.4-.5,5.7-4.2,5.8-7.2-1.3-.2-3.7,1-5.7,3.8l-.7-8.5c2.2,2.3,4.2,2.7,6.4,2.8-.7-2.3-4.1-6.1-4.1-6.1h10.6,0Z"></path>
+            </g>
+            <circle class="govuk-logo-dot" cx="226" cy="36" r="7.3"></circle>
+            <path d="M93.94 41.25c.4 1.81 1.2 3.21 2.21 4.62 1 1.4 2.21 2.41 3.61 3.21s3.21 1.2 5.22 1.2 3.61-.4 4.82-1c1.4-.6 2.41-1.4 3.21-2.41.8-1 1.4-2.01 1.61-3.01s.4-2.01.4-3.01v.14h-10.86v-7.02h20.07v24.08h-8.03v-5.56c-.6.8-1.38 1.61-2.19 2.41-.8.8-1.81 1.2-2.81 1.81-1 .4-2.21.8-3.41 1.2s-2.41.4-3.81.4a18.56 18.56 0 0 1-14.65-6.63c-1.6-2.01-3.01-4.41-3.81-7.02s-1.4-5.62-1.4-8.83.4-6.02 1.4-8.83a20.45 20.45 0 0 1 19.46-13.65c3.21 0 4.01.2 5.82.8 1.81.4 3.61 1.2 5.02 2.01 1.61.8 2.81 2.01 4.01 3.21s2.21 2.61 2.81 4.21l-7.63 4.41c-.4-1-1-1.81-1.61-2.61-.6-.8-1.4-1.4-2.21-2.01-.8-.6-1.81-1-2.81-1.4-1-.4-2.21-.4-3.61-.4-2.01 0-3.81.4-5.22 1.2-1.4.8-2.61 1.81-3.61 3.21s-1.61 2.81-2.21 4.62c-.4 1.81-.6 3.71-.6 5.42s.8 5.22.8 5.22Zm57.8-27.9c3.21 0 6.22.6 8.63 1.81 2.41 1.2 4.82 2.81 6.62 4.82S170.2 24.39 171 27s1.4 5.62 1.4 8.83-.4 6.02-1.4 8.83-2.41 5.02-4.01 7.02-4.01 3.61-6.62 4.82-5.42 1.81-8.63 1.81-6.22-.6-8.63-1.81-4.82-2.81-6.42-4.82-3.21-4.41-4.01-7.02-1.4-5.62-1.4-8.83.4-6.02 1.4-8.83 2.41-5.02 4.01-7.02 4.01-3.61 6.42-4.82 5.42-1.81 8.63-1.81Zm0 36.73c1.81 0 3.61-.4 5.02-1s2.61-1.81 3.61-3.01 1.81-2.81 2.21-4.41c.4-1.81.8-3.61.8-5.62 0-2.21-.2-4.21-.8-6.02s-1.2-3.21-2.21-4.62c-1-1.2-2.21-2.21-3.61-3.01s-3.21-1-5.02-1-3.61.4-5.02 1c-1.4.8-2.61 1.81-3.61 3.01s-1.81 2.81-2.21 4.62c-.4 1.81-.8 3.61-.8 5.62 0 2.41.2 4.21.8 6.02.4 1.81 1.2 3.21 2.21 4.41s2.21 2.21 3.61 3.01c1.4.8 3.21 1 5.02 1Zm36.32 7.96-12.24-44.15h9.83l8.43 32.77h.4l8.23-32.77h9.83L200.3 58.04h-12.24Zm74.14-7.96c2.18 0 3.51-.6 3.51-.6 1.2-.6 2.01-1 2.81-1.81s1.4-1.81 1.81-2.81a13 13 0 0 0 .8-4.01V13.9h8.63v28.15c0 2.41-.4 4.62-1.4 6.62-.8 2.01-2.21 3.61-3.61 5.02s-3.41 2.41-5.62 3.21-4.62 1.2-7.02 1.2-5.02-.4-7.02-1.2c-2.21-.8-4.01-1.81-5.62-3.21s-2.81-3.01-3.61-5.02-1.4-4.21-1.4-6.62V13.9h8.63v26.95c0 1.61.2 3.01.8 4.01.4 1.2 1.2 2.21 2.01 2.81.8.8 1.81 1.4 2.81 1.81 0 0 1.34.6 3.51.6Zm34.22-36.18v18.92l15.65-18.92h10.82l-15.03 17.32 16.03 26.83h-10.21l-11.44-20.21-5.62 6.22v13.99h-8.83V13.9"></path>
+          </svg>
+        </a>
+      </div>
+
+      <div class="gem-c-layout-super-navigation-header__navigation-item">
+        <a class="gem-c-layout-super-navigation-header__navigation-item-link" href="#">
+          <span>Menu</span>
+        </a>
+      </div>
+
+      <div class="gem-c-layout-super-navigation-header__search-item">
+        <a class="gem-c-layout-super-navigation-header__search-item-link" href="#">
+          <span class="govuk-visually-hidden">Search GOV.UK</span>
+          <svg width="27" height="27" viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <circle cx="12.0161" cy="11.0161" r="8.51613" stroke="currentColor" stroke-width="3"/>
+            <line x1="17.8668" y1="17.3587" x2="26.4475" y2="25.9393" stroke="currentColor" stroke-width="3"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="content" class="govuk-main-wrapper govuk-!-padding-top-0">
+    <span id="Top"></span>
+
+    <!-- Hero Header -->
+    <header class="homepage-header">
+      <div class="govuk-width-container">
+        <div class="homepage-header__title-container">
+          <h1 class="homepage-header__title">
+            <span>The best place to find government services and information</span>
+          </h1>
+        </div>
+        <div class="govuk-grid-row">
+          <div class="homepage-header__search">
+            <form action="#" method="get" role="search">
+              <div class="gem-c-search gem-c-search--on-govuk-blue">
+                <label for="search-main-hero" class="govuk-label govuk-!-margin-bottom-3" style="color:#fff;font-weight:700;">Search</label>
+                <div class="gem-c-search__item-wrapper">
+                  <input class="gem-c-search__input" id="search-main-hero" name="keywords" title="Search" type="search" value="" autocomplete="off">
+                  <div class="gem-c-search__submit-wrapper">
+                    <button class="gem-c-search__submit" type="submit">
+                      Search GOV.UK
+                      <svg width="27" height="27" viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="margin-left:8px;">
+                        <circle cx="12.0161" cy="11.0161" r="8.51613" stroke="currentColor" stroke-width="3"/>
+                        <line x1="17.8668" y1="17.3587" x2="26.4475" y2="25.9393" stroke="currentColor" stroke-width="3"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Popular on GOV.UK -->
+    <section class="homepage-section homepage-section__popular-links">
+      <div class="govuk-width-container">
+        <div class="govuk-grid-row">
+          <div class="govuk-grid-column-full">
+            <h2 class="govuk-heading-l govuk-!-margin-bottom-6">Popular on GOV.UK</h2>
+            <ul class="homepage-most-viewed-list">
+              <li class="homepage-most-viewed-list__item">
+                <div class="gem-c-action-link">
+                  <span class="gem-c-action-link__link-wrapper">
+                    <a class="govuk-link gem-c-action-link__link" href="#">HMRC account: sign in or set up</a>
+                  </span>
+                </div>
+              </li>
+              <li class="homepage-most-viewed-list__item">
+                <div class="gem-c-action-link">
+                  <span class="gem-c-action-link__link-wrapper">
+                    <a class="govuk-link gem-c-action-link__link" href="#">eVisas: access and use your online immigration status</a>
+                  </span>
+                </div>
+              </li>
+              <li class="homepage-most-viewed-list__item">
+                <div class="gem-c-action-link">
+                  <span class="gem-c-action-link__link-wrapper">
+                    <a class="govuk-link gem-c-action-link__link" href="#">Universal Credit account: sign in</a>
+                  </span>
+                </div>
+              </li>
+              <li class="homepage-most-viewed-list__item">
+                <div class="gem-c-action-link">
+                  <span class="gem-c-action-link__link-wrapper">
+                    <a class="govuk-link gem-c-action-link__link" href="#">Personal tax account: sign in or set up</a>
+                  </span>
+                </div>
+              </li>
+              <li class="homepage-most-viewed-list__item">
+                <div class="gem-c-action-link">
+                  <span class="gem-c-action-link__link-wrapper">
+                    <a class="govuk-link gem-c-action-link__link" href="#">Childcare account: sign in</a>
+                  </span>
+                </div>
+              </li>
+              <li class="homepage-most-viewed-list__item">
+                <div class="gem-c-action-link">
+                  <span class="gem-c-action-link__link-wrapper">
+                    <a class="govuk-link gem-c-action-link__link" href="#">Check your State Pension forecast</a>
+                  </span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services and Information + Featured -->
+    <div class="govuk-width-container">
+      <div class="border-top-blue-from-desktop">
+        <div class="govuk-grid-row">
+          <div class="govuk-grid-column-full govuk-grid-column-two-thirds-from-desktop">
+            <section class="homepage-section homepage-section--services-and-info">
+              <h2 class="govuk-heading-l govuk-!-margin-bottom-6">Services and information</h2>
+              <div class="gem-c-cards">
+                <ul class="gem-c-cards__list gem-c-cards__list--one-column">
+                  <li class="gem-c-cards__list-item">
+                    <div class="gem-c-cards__list-item-wrapper">
+                      <h3 class="gem-c-cards__sub-heading govuk-heading-s"><a class="govuk-link" href="#">Benefits</a></h3>
+                      <p class="gem-c-cards__description">Includes eligibility, appeals, tax credits and Universal Credit</p>
+                    </div>
+                  </li>
+                  <li class="gem-c-cards__list-item">
+                    <div class="gem-c-cards__list-item-wrapper">
+                      <h3 class="gem-c-cards__sub-heading govuk-heading-s"><a class="govuk-link" href="#">Births, deaths, marriages and care</a></h3>
+                      <p class="gem-c-cards__description">Parenting, civil partnerships, divorce and Lasting Power of Attorney</p>
+                    </div>
+                  </li>
+                  <li class="gem-c-cards__list-item">
+                    <div class="gem-c-cards__list-item-wrapper">
+                      <h3 class="gem-c-cards__sub-heading govuk-heading-s"><a class="govuk-link" href="#">Business and self-employed</a></h3>
+                      <p class="gem-c-cards__description">Tools and guidance for businesses</p>
+                    </div>
+                  </li>
+                  <li class="gem-c-cards__list-item">
+                    <div class="gem-c-cards__list-item-wrapper">
+                      <h3 class="gem-c-cards__sub-heading govuk-heading-s"><a class="govuk-link" href="#">Childcare and parenting</a></h3>
+                      <p class="gem-c-cards__description">Includes giving birth, fostering, adopting, benefits for children, childcare and schools</p>
+                    </div>
+                  </li>
+                  <li class="gem-c-cards__list-item">
+                    <div class="gem-c-cards__list-item-wrapper">
+                      <h3 class="gem-c-cards__sub-heading govuk-heading-s"><a class="govuk-link" href="#">Citizenship and living in the UK</a></h3>
+                      <p class="gem-c-cards__description">Voting, community participation, life in the UK, international projects</p>
+                    </div>
+                  </li>
+                  <li class="gem-c-cards__list-item">
+                    <div class="gem-c-cards__list-item-wrapper">
+                      <h3 class="gem-c-cards__sub-heading govuk-heading-s"><a class="govuk-link" href="#">Crime, justice and the law</a></h3>
+                      <p class="gem-c-cards__description">Legal processes, courts and the police</p>
+                    </div>
+                  </li>
+                  <li class="gem-c-cards__list-item">
+                    <div class="gem-c-cards__list-item-wrapper">
+                      <h3 class="gem-c-cards__sub-heading govuk-heading-s"><a class="govuk-link" href="#">Disabled people</a></h3>
+                      <p class="gem-c-cards__description">Includes carers, your rights, benefits and the Equality Act</p>
+                    </div>
+                  </li>
+                  <li class="gem-c-cards__list-item">
+                    <div class="gem-c-cards__list-item-wrapper">
+                      <h3 class="gem-c-cards__sub-heading govuk-heading-s"><a class="govuk-link" href="#">Driving and transport</a></h3>
+                      <p class="gem-c-cards__description">Includes vehicle tax, MOT and driving licences</p>
+                    </div>
+                  </li>
+                  <li class="gem-c-cards__list-item">
+                    <div class="gem-c-cards__list-item-wrapper">
+                      <h3 class="gem-c-cards__sub-heading govuk-heading-s"><a class="govuk-link" href="#">Education and learning</a></h3>
+                      <p class="gem-c-cards__description">Includes student loans, admissions and apprenticeships</p>
+                    </div>
+                  </li>
+                  <li class="gem-c-cards__list-item">
+                    <div class="gem-c-cards__list-item-wrapper">
+                      <h3 class="gem-c-cards__sub-heading govuk-heading-s"><a class="govuk-link" href="#">Employing people</a></h3>
+                      <p class="gem-c-cards__description">Includes pay, contracts, hiring and redundancies</p>
+                    </div>
+                  </li>
+                  <li class="gem-c-cards__list-item">
+                    <div class="gem-c-cards__list-item-wrapper">
+                      <h3 class="gem-c-cards__sub-heading govuk-heading-s"><a class="govuk-link" href="#">Environment and countryside</a></h3>
+                      <p class="gem-c-cards__description">Includes flooding, recycling, farming and wildlife</p>
+                    </div>
+                  </li>
+                  <li class="gem-c-cards__list-item">
+                    <div class="gem-c-cards__list-item-wrapper">
+                      <h3 class="gem-c-cards__sub-heading govuk-heading-s"><a class="govuk-link" href="#">Housing and local services</a></h3>
+                      <p class="gem-c-cards__description">Owning or renting and council services</p>
+                    </div>
+                  </li>
+                  <li class="gem-c-cards__list-item">
+                    <div class="gem-c-cards__list-item-wrapper">
+                      <h3 class="gem-c-cards__sub-heading govuk-heading-s"><a class="govuk-link" href="#">Money and tax</a></h3>
+                      <p class="gem-c-cards__description">Includes debt and Self Assessment</p>
+                    </div>
+                  </li>
+                  <li class="gem-c-cards__list-item">
+                    <div class="gem-c-cards__list-item-wrapper">
+                      <h3 class="gem-c-cards__sub-heading govuk-heading-s"><a class="govuk-link" href="#">Passports, travel and living abroad</a></h3>
+                      <p class="gem-c-cards__description">Includes renewing passports and travel advice by country</p>
+                    </div>
+                  </li>
+                  <li class="gem-c-cards__list-item">
+                    <div class="gem-c-cards__list-item-wrapper">
+                      <h3 class="gem-c-cards__sub-heading govuk-heading-s"><a class="govuk-link" href="#">Visas and immigration</a></h3>
+                      <p class="gem-c-cards__description">Apply to visit, work, study, settle or seek asylum in the UK</p>
+                    </div>
+                  </li>
+                  <li class="gem-c-cards__list-item">
+                    <div class="gem-c-cards__list-item-wrapper">
+                      <h3 class="gem-c-cards__sub-heading govuk-heading-s"><a class="govuk-link" href="#">Working, jobs and pensions</a></h3>
+                      <p class="gem-c-cards__description">Includes holidays, finding a job and redundancy</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </section>
+          </div>
+
+          <!-- Featured Section -->
+          <div class="govuk-grid-column-full govuk-grid-column-one-third-from-desktop">
+            <section class="homepage-section homepage-section--promotion-slots">
+              <h2 class="govuk-heading-l govuk-!-margin-bottom-6">Featured</h2>
+
+              <div class="gem-c-image-card">
+                <div class="gem-c-image-card__text-wrapper">
+                  <h3 class="gem-c-image-card__title govuk-heading-s">
+                    <a class="govuk-link" href="#">Find a job</a>
+                  </h3>
+                  <p class="gem-c-image-card__description">Search and apply for jobs in England, Scotland and Wales.</p>
+                </div>
+                <div class="featured-icon-placeholder">&#x1f3e2;</div>
+              </div>
+
+              <div class="gem-c-image-card">
+                <div class="gem-c-image-card__text-wrapper">
+                  <h3 class="gem-c-image-card__title govuk-heading-s">
+                    <a class="govuk-link" href="#">National Insurance</a>
+                  </h3>
+                  <p class="gem-c-image-card__description">Check your record to see if you can add more contributions.</p>
+                </div>
+                <div class="featured-icon-placeholder">&#x1f511;</div>
+              </div>
+
+              <div class="gem-c-image-card">
+                <div class="gem-c-image-card__text-wrapper">
+                  <h3 class="gem-c-image-card__title govuk-heading-s">
+                    <a class="govuk-link" href="#">Cost of living support</a>
+                  </h3>
+                  <p class="gem-c-image-card__description">Find out what support is available to help with the cost of living.</p>
+                </div>
+                <div class="featured-icon-placeholder">&#x00a3;</div>
+              </div>
+
+              <div class="gem-c-image-card">
+                <div class="gem-c-image-card__text-wrapper">
+                  <h3 class="gem-c-image-card__title govuk-heading-s">
+                    <a class="govuk-link" href="#">Get the GOV.UK app</a>
+                  </h3>
+                  <p class="gem-c-image-card__description">Your government services and information, on the go.</p>
+                </div>
+                <div class="featured-icon-placeholder">&#x1f4f1;</div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <!-- Government Activity + More on GOV.UK -->
+      <div class="border-top-blue-from-desktop">
+        <div class="govuk-grid-row">
+          <div class="govuk-grid-column-full govuk-grid-column-two-thirds-from-desktop">
+            <section class="homepage-section homepage-section__government-activity">
+              <h2 class="govuk-heading-l govuk-!-margin-bottom-2">Government activity</h2>
+              <p class="govuk-body">Find out what the government is doing</p>
+              <div class="gem-c-cards">
+                <ul class="gem-c-cards__list gem-c-cards__list--one-column">
+                  <li class="gem-c-cards__list-item">
+                    <div class="gem-c-cards__list-item-wrapper">
+                      <h3 class="gem-c-cards__sub-heading govuk-heading-s"><a class="govuk-link" href="#">Departments</a></h3>
+                      <p class="gem-c-cards__description">Departments, agencies and public bodies</p>
+                    </div>
+                  </li>
+                  <li class="gem-c-cards__list-item">
+                    <div class="gem-c-cards__list-item-wrapper">
+                      <h3 class="gem-c-cards__sub-heading govuk-heading-s"><a class="govuk-link" href="#">News</a></h3>
+                      <p class="gem-c-cards__description">News stories, speeches, letters and notices</p>
+                    </div>
+                  </li>
+                  <li class="gem-c-cards__list-item">
+                    <div class="gem-c-cards__list-item-wrapper">
+                      <h3 class="gem-c-cards__sub-heading govuk-heading-s"><a class="govuk-link" href="#">Guidance and regulation</a></h3>
+                      <p class="gem-c-cards__description">Detailed guidance, regulations and rules</p>
+                    </div>
+                  </li>
+                  <li class="gem-c-cards__list-item">
+                    <div class="gem-c-cards__list-item-wrapper">
+                      <h3 class="gem-c-cards__sub-heading govuk-heading-s"><a class="govuk-link" href="#">Research and statistics</a></h3>
+                      <p class="gem-c-cards__description">Reports, analysis and official statistics</p>
+                    </div>
+                  </li>
+                  <li class="gem-c-cards__list-item">
+                    <div class="gem-c-cards__list-item-wrapper">
+                      <h3 class="gem-c-cards__sub-heading govuk-heading-s"><a class="govuk-link" href="#">Policy papers and consultations</a></h3>
+                      <p class="gem-c-cards__description">Consultations and strategy</p>
+                    </div>
+                  </li>
+                  <li class="gem-c-cards__list-item">
+                    <div class="gem-c-cards__list-item-wrapper">
+                      <h3 class="gem-c-cards__sub-heading govuk-heading-s"><a class="govuk-link" href="#">Transparency documents</a></h3>
+                      <p class="gem-c-cards__description">Data, Freedom of Information releases and corporate reports</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </section>
+          </div>
+
+          <div class="govuk-grid-column-full govuk-grid-column-one-third-from-desktop">
+            <section class="homepage-section homepage-section__more-on-govuk">
+              <h2 class="govuk-heading-l govuk-!-margin-bottom-6">More on GOV.UK</h2>
+              <ul class="homepage-most-active-list">
+                <li class="homepage-most-active-list__item"><a class="govuk-link" href="#">HMRC services: sign in</a></li>
+                <li class="homepage-most-active-list__item"><a class="govuk-link" href="#">Check MOT history of a vehicle</a></li>
+                <li class="homepage-most-active-list__item"><a class="govuk-link" href="#">Tax your vehicle</a></li>
+                <li class="homepage-most-active-list__item"><a class="govuk-link" href="#">Universal Credit</a></li>
+                <li class="homepage-most-active-list__item"><a class="govuk-link" href="#">Foreign travel advice</a></li>
+                <li class="homepage-most-active-list__item"><a class="govuk-link" href="#">Check your State Pension age</a></li>
+                <li class="homepage-most-active-list__item"><a class="govuk-link" href="#">Childcare account: sign in</a></li>
+                <li class="homepage-most-active-list__item"><a class="govuk-link" href="#">Student finance: sign in</a></li>
+                <li class="homepage-most-active-list__item"><a class="govuk-link" href="#">Self Assessment tax returns</a></li>
+                <li class="homepage-most-active-list__item"><a class="govuk-link" href="#">Apply for a passport</a></li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feedback -->
+    <div class="gem-c-feedback">
+      <div class="govuk-width-container">
+        <div class="gem-c-feedback__prompt">
+          <div class="gem-c-feedback__prompt-questions">
+            <div class="gem-c-feedback__prompt-question-answer">
+              <h2 class="gem-c-feedback__prompt-question govuk-heading-m">Is this page useful?</h2>
+              <ul class="gem-c-feedback__option-list">
+                <li><button class="gem-c-feedback__prompt-link" type="button">Yes <span class="govuk-visually-hidden">this page is useful</span></button></li>
+                <li><button class="gem-c-feedback__prompt-link" type="button">No <span class="govuk-visually-hidden">this page is not useful</span></button></li>
+              </ul>
+            </div>
+          </div>
+          <div class="gem-c-feedback__prompt-questions">
+            <button class="gem-c-feedback__prompt-link" type="button">Report a problem with this page</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="gem-c-layout-footer govuk-footer">
+    <div class="govuk-width-container">
+      <svg xmlns="http://www.w3.org/2000/svg" focusable="false" role="presentation" viewBox="0 0 64 60" height="30" width="32" fill="currentcolor" class="govuk-footer__crown">
+        <g>
+          <circle cx="20" cy="17.6" r="3.7"></circle>
+          <circle cx="10.2" cy="23.5" r="3.7"></circle>
+          <circle cx="3.7" cy="33.2" r="3.7"></circle>
+          <circle cx="31.7" cy="30.6" r="3.7"></circle>
+          <circle cx="43.3" cy="17.6" r="3.7"></circle>
+          <circle cx="53.2" cy="23.5" r="3.7"></circle>
+          <circle cx="59.7" cy="33.2" r="3.7"></circle>
+          <circle cx="31.7" cy="30.6" r="3.7"></circle>
+          <path d="M33.1,9.8c.2-.1.3-.3.5-.5l4.6,2.4v-6.8l-4.6,1.5c-.1-.2-.3-.3-.5-.5l1.9-5.9h-6.7l1.9,5.9c-.2.1-.3.3-.5.5l-4.6-1.5v6.8l4.6-2.4c.1.2.3.3.5.5l-2.6,8c-.9,2.8,1.2,5.7,4.1,5.7h0c3,0,5.1-2.9,4.1-5.7l-2.6-8ZM37,37.9s-3.4,3.8-4.1,6.1c2.2,0,4.2-.5,6.4-2.8l-.7,8.5c-2-2.8-4.4-4.1-5.7-3.8.1,3.1.5,6.7,5.8,7.2,3.7.3,6.7-1.5,7-3.8.4-2.6-2-4.3-3.7-1.6-1.4-4.5,2.4-6.1,4.9-3.2-1.9-4.5-1.8-7.7,2.4-10.9,3,4,2.6,7.3-1.2,11.1,2.4-1.3,6.2,0,4,4.6-1.2-2.8-3.7-2.2-4.2.2-.3,1.7.7,3.7,3,4.2,1.9.3,4.7-.9,7-5.9-1.3,0-2.4.7-3.9,1.7l2.4-8c.6,2.3,1.4,3.7,2.2,4.5.6-1.6.5-2.8,0-5.3l5,1.8c-2.6,3.6-5.2,8.7-7.3,17.5-7.4-1.1-15.7-1.7-24.5-1.7h0c-8.8,0-17.1.6-24.5,1.7-2.1-8.9-4.7-13.9-7.3-17.5l5-1.8c-.5,2.5-.6,3.7,0,5.3.8-.8,1.6-2.3,2.2-4.5l2.4,8c-1.5-1-2.6-1.7-3.9-1.7,2.3,5,5.2,6.2,7,5.9,2.3-.4,3.3-2.4,3-4.2-.5-2.4-3-3.1-4.2-.2-2.2-4.6,1.6-6,4-4.6-3.7-3.7-4.2-7.1-1.2-11.1,4.2,3.2,4.3,6.4,2.4,10.9,2.5-2.8,6.3-1.3,4.9,3.2-1.8-2.7-4.1-1-3.7,1.6.3,2.3,3.3,4.1,7,3.8,5.4-.5,5.7-4.2,5.8-7.2-1.3-.2-3.7,1-5.7,3.8l-.7-8.5c2.2,2.3,4.2,2.7,6.4,2.8-.7-2.3-4.1-6.1-4.1-6.1h10.6,0Z"></path>
+        </g>
+      </svg>
+
+      <div class="govuk-footer__navigation">
+        <div class="govuk-grid-column-two-thirds govuk-!-display-none-print" style="padding:0 15px;">
+          <h2 class="govuk-footer__heading">Services and information</h2>
+          <ul class="govuk-footer__list govuk-footer__list--columns-2">
+            <li class="govuk-footer__list-item"><a class="govuk-footer__link" href="#">Benefits</a></li>
+            <li class="govuk-footer__list-item"><a class="govuk-footer__link" href="#">Births, death, marriages and care</a></li>
+            <li class="govuk-footer__list-item"><a class="govuk-footer__link" href="#">Business and self-employed</a></li>
+            <li class="govuk-footer__list-item"><a class="govuk-footer__link" href="#">Childcare and parenting</a></li>
+            <li class="govuk-footer__list-item"><a class="govuk-footer__link" href="#">Citizenship and living in the UK</a></li>
+            <li class="govuk-footer__list-item"><a class="govuk-footer__link" href="#">Crime, justice and the law</a></li>
+            <li class="govuk-footer__list-item"><a class="govuk-footer__link" href="#">Disabled people</a></li>
+            <li class="govuk-footer__list-item"><a class="govuk-footer__link" href="#">Driving and transport</a></li>
+            <li class="govuk-footer__list-item"><a class="govuk-footer__link" href="#">Education and learning</a></li>
+            <li class="govuk-footer__list-item"><a class="govuk-footer__link" href="#">Employing people</a></li>
+            <li class="govuk-footer__list-item"><a class="govuk-footer__link" href="#">Environment and countryside</a></li>
+            <li class="govuk-footer__list-item"><a class="govuk-footer__link" href="#">Housing and local services</a></li>
+            <li class="govuk-footer__list-item"><a class="govuk-footer__link" href="#">Money and tax</a></li>
+            <li class="govuk-footer__list-item"><a class="govuk-footer__link" href="#">Passports, travel and living abroad</a></li>
+            <li class="govuk-footer__list-item"><a class="govuk-footer__link" href="#">Visas and immigration</a></li>
+            <li class="govuk-footer__list-item"><a class="govuk-footer__link" href="#">Working, jobs and pensions</a></li>
+          </ul>
+        </div>
+
+        <div class="govuk-grid-column-one-third govuk-!-display-none-print" style="padding:0 15px;">
+          <h2 class="govuk-footer__heading">Government activity</h2>
+          <ul class="govuk-footer__list govuk-footer__list--columns-1">
+            <li class="govuk-footer__list-item"><a class="govuk-footer__link" href="#">Departments</a></li>
+            <li class="govuk-footer__list-item"><a class="govuk-footer__link" href="#">News</a></li>
+            <li class="govuk-footer__list-item"><a class="govuk-footer__link" href="#">Guidance and regulation</a></li>
+            <li class="govuk-footer__list-item"><a class="govuk-footer__link" href="#">Research and statistics</a></li>
+            <li class="govuk-footer__list-item"><a class="govuk-footer__link" href="#">Policy papers and consultations</a></li>
+            <li class="govuk-footer__list-item"><a class="govuk-footer__link" href="#">Transparency</a></li>
+            <li class="govuk-footer__list-item"><a class="govuk-footer__link" href="#">How government works</a></li>
+            <li class="govuk-footer__list-item"><a class="govuk-footer__link" href="#">Get involved</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="govuk-footer__section-break govuk-!-display-none-print">
+
+      <div class="govuk-footer__meta">
+        <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+          <h2 class="govuk-visually-hidden">Support links</h2>
+          <ul class="govuk-footer__inline-list govuk-!-display-none-print">
+            <li class="govuk-footer__inline-list-item"><a class="govuk-footer__link" href="#">Help</a></li>
+            <li class="govuk-footer__inline-list-item"><a class="govuk-footer__link" href="#">Privacy</a></li>
+            <li class="govuk-footer__inline-list-item"><a class="govuk-footer__link" href="#">Cookies</a></li>
+            <li class="govuk-footer__inline-list-item"><a class="govuk-footer__link" href="#">Accessibility statement</a></li>
+            <li class="govuk-footer__inline-list-item"><a class="govuk-footer__link" href="#">Contact</a></li>
+            <li class="govuk-footer__inline-list-item"><a class="govuk-footer__link" href="#">Terms and conditions</a></li>
+            <li class="govuk-footer__inline-list-item"><a class="govuk-footer__link" lang="cy" href="#">Rhestr o Wasanaethau Cymraeg</a></li>
+            <li class="govuk-footer__inline-list-item"><a class="govuk-footer__link" href="#">Government Digital Service</a></li>
+          </ul>
+
+          <svg aria-hidden="true" focusable="false" class="govuk-footer__licence-logo" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 483.2 195.7" height="17" width="41">
+            <path fill="currentColor" d="M421.5 142.8V.1l-50.7 32.3v161.1h112.4v-50.7zm-122.3-9.6A47.12 47.12 0 0 1 221 97.8c0-26 21.1-47.1 47.1-47.1 16.7 0 31.4 8.7 39.7 21.8l42.7-27.2A97.63 97.63 0 0 0 268.1 0c-36.5 0-68.3 20.1-85.1 49.7A98 98 0 0 0 97.8 0C43.9 0 0 43.9 0 97.8s43.9 97.8 97.8 97.8c36.5 0 68.3-20.1 85.1-49.7a97.76 97.76 0 0 0 149.6 25.4l19.4 22.2h3v-87.8h-80l24.3 27.5zM97.8 145c-26 0-47.1-21.1-47.1-47.1s21.1-47.1 47.1-47.1 47.2 21 47.2 47S123.8 145 97.8 145"/>
+          </svg>
+
+          <span class="govuk-footer__licence-description">
+            All content is available under the <a class="govuk-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license">Open Government Licence v3.0</a>, except where otherwise stated
+          </span>
+        </div>
+
+        <div class="govuk-footer__meta-item">
+          <a class="govuk-footer__link govuk-footer__copyright-logo" href="https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/">
+            &copy; Crown copyright
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
